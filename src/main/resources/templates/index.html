@@ -5,8 +5,49 @@
 >
 <head>
     <title>Home</title>
+    <style>
+        .song {
+            border: 1px solid #ccc;
+            padding: 10px;
+            margin: 10px;
+            width: 300px;
+        }
+        img {
+            width: 100%;
+        }
+    </style>
 </head>
 <body>
     <h1>Hello from HTML template!</h1>
+
+    <button onclick=getSongs()>Show Songs</button>
+
+    <div id="songs"></div>
+
+    <script>
+        function getSongs() {
+            fetch('/api/songs')
+                .then(res => res.json())
+                .then(data => {
+                    const container = document.getElementById('songs');
+                    container.innerHTML = "";
+
+                    data.forEach(song => {
+                        const div = document.createElement('div');
+                        div.className = "song";
+
+                        div.innerHTML = `
+                    <h3>${song.title}</h3>
+                    <p><strong>Artist:</strong> ${song.artist}</p>
+                    <p><strong>Album:</strong> ${song.album}</p>
+                    <p><strong>Year:</strong> ${song.year}</p>
+                    <img src="${song.img_url}" alt="cover"/>
+                `;
+
+                        container.appendChild(div);
+                    });
+                });
+        }
+    </script>
 </body>
 </html>
