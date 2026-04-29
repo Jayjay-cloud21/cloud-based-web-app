@@ -4,4 +4,5 @@
 2. Run ```java -Djava.library.path=./DynamoDBLocal_lib -jar DynamoDBLocal.jar -sharedDb -port 8000``` (works in cmd or unix terminal)
 3. IF in PowerShell then run ```java "-Djava.library.path=./DynamoDBLocal_lib" -jar DynamoDBLocal.jar -sharedDb -port 8000``` instead
 4. Voila, you're good to go
+
 _TLDR: just follow Week 6 lab_
