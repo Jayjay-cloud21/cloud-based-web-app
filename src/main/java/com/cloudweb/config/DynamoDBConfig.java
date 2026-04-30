@@ -16,7 +16,7 @@ public class DynamoDBConfig {
         return AmazonDynamoDBClientBuilder.standard()
                 .withEndpointConfiguration(
                         new AwsClientBuilder.EndpointConfiguration(
-                                "http://localhost:8000",
+                                "http://localhost:8001",
                                 Regions.US_EAST_1.getName()))
                 .build();
     }

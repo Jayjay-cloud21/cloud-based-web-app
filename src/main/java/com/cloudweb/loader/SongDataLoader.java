@@ -9,11 +9,13 @@ import org.springframework.context.annotation.Configuration;
 import com.cloudweb.service.SongService;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import org.springframework.core.annotation.Order;
 
 @Configuration
 public class SongDataLoader {
 
     @Bean
+    @Order(2)
     CommandLineRunner loadSongs(SongService songService) {
         return args -> {
 
