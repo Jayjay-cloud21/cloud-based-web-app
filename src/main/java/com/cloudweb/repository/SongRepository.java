@@ -33,9 +33,9 @@ public class SongRepository {
 
     public void save(String artist, String title, int year, String album, String imgUrl) {
         table.putItem(new Item()
-                .withPrimaryKey("artist", artist, "title", title)
+                .withPrimaryKey("album", artist, "title", title)
                 .withNumber("year", year)
-                .withString("album", album)
+                .withString("artist", album)
                 .withString("img_url", imgUrl));
     }
 }

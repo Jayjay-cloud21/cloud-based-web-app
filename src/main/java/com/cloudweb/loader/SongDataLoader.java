@@ -39,12 +39,12 @@ public class SongDataLoader {
 
             for (JsonNode node : songsArray) {
 
-                String artist = node.path("artist").asText("");
+                String artist = node.path("album").asText("");
                 String title = node.path("title").asText("");
 
                 int year = Integer.parseInt(node.path("year").asText("0"));
 
-                String album = node.path("album").asText("");
+                String album = node.path("artist").asText("");
                 String imgUrl = node.path("img_url").asText("");
 
                 songService.createSong(artist, title, year, album, imgUrl);

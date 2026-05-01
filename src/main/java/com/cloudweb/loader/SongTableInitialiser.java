@@ -24,10 +24,10 @@ public class SongTableInitialiser {
                 CreateTableRequest request = new CreateTableRequest()
                         .withTableName(tableName)
                         .withKeySchema(
-                                new KeySchemaElement("artist", KeyType.HASH),
+                                new KeySchemaElement("album", KeyType.HASH),
                                 new KeySchemaElement("title", KeyType.RANGE))
                         .withAttributeDefinitions(
-                                new AttributeDefinition("artist", ScalarAttributeType.S),
+                                new AttributeDefinition("album", ScalarAttributeType.S),
                                 new AttributeDefinition("title", ScalarAttributeType.S))
                         .withProvisionedThroughput(
                                 new ProvisionedThroughput(10L, 10L));
