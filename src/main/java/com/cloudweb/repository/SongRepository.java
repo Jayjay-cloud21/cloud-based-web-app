@@ -16,7 +16,7 @@ public class SongRepository {
 
     public SongRepository(AmazonDynamoDB client) {
         DynamoDB dynamoDB = new DynamoDB(client);
-        this.table = dynamoDB.getTable("Songs");
+        this.table = dynamoDB.getTable("music");
     }
 
     public List<Map<String, Object>> findAll() {

@@ -18,7 +18,7 @@ public class SongTableInitialiser {
     CommandLineRunner createTable(AmazonDynamoDB dynamoDB) {
         return args -> {
 
-            String tableName = "Songs";
+            String tableName = "music";
 
             try {
                 CreateTableRequest request = new CreateTableRequest()
