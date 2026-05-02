@@ -1,15 +1,8 @@
 package com.cloudweb.service;
 
-import java.util.List;
-import java.io.InputStream;
-import java.util.Iterator;
-import java.util.Map;
-
 import org.springframework.stereotype.Service;
 
 import com.cloudweb.repository.UserRepository;
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
 
 @Service
 public class UserService {
@@ -23,5 +16,15 @@ public class UserService {
     public void createUser(String email, String user_name, String password) {
         userRepository.saveUser(email, user_name, password);
     }
-    
+
+    public boolean validateUser(String email, String password)
+    {
+        return userRepository.validateLogin(email,password);
+    }
+
+    public boolean registerUser(String email, String username, String password)
+    {
+        return userRepository.registerUser(email, username, password);
+    }
+
 }

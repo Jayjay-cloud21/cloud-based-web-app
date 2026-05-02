@@ -1,5 +1,6 @@
 package com.cloudweb.config;
 
+import com.amazonaws.auth.profile.ProfileCredentialsProvider;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
@@ -13,11 +14,16 @@ public class DynamoDBConfig {
 
     @Bean
     public AmazonDynamoDB amazonDynamoDB() {
+//        return AmazonDynamoDBClientBuilder.standard()
+//                .withEndpointConfiguration(
+//                        new AwsClientBuilder.EndpointConfiguration(
+//                                "http://localhost:8001",
+//                                Regions.US_EAST_1.getName()))
+//                .build();
+
         return AmazonDynamoDBClientBuilder.standard()
-                .withEndpointConfiguration(
-                        new AwsClientBuilder.EndpointConfiguration(
-                                "http://localhost:8001",
-                                Regions.US_EAST_1.getName()))
+                .withRegion(Regions.US_EAST_1)
+                .withCredentials(new ProfileCredentialsProvider("default"))
                 .build();
     }
 }

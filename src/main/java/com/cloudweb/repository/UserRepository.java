@@ -25,4 +25,40 @@ public class UserRepository {
                 .withString("user_name", user_name)
                 .withString("password", password));
     }
+
+    public boolean validateLogin(String email, String password)
+    {
+        Item item = table.getItem("email", email);
+
+        if (item == null) {
+            return false;
+        }
+
+        String storedPassword = item.getString("password");
+        return storedPassword.equals(password);
+    }
+
+    public boolean checkUserExists(String email)
+    {
+        Item item = table.getItem("email",email);
+
+        return item != null;
+    }
+
+    public boolean registerUser(String email, String username, String password)
+    {
+        if(checkUserExists(email))
+        {
+            return false;
+        }
+        Item item = new Item()
+                .withPrimaryKey("email", email)
+                .withString("user_name",username)
+                .withString("password", password);
+
+            table.putItem(item);
+        return true;
+    }
+
+
 }
