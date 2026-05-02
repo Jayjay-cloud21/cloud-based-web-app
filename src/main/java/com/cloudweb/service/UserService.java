@@ -17,6 +17,11 @@ public class UserService {
         userRepository.saveUser(email, user_name, password);
     }
 
+    public String getUsername(String email)
+    {
+        return userRepository.getUsername(email);
+    }
+
     public boolean validateUser(String email, String password)
     {
         return userRepository.validateLogin(email,password);

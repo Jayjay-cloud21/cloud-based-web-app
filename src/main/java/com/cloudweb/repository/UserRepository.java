@@ -26,6 +26,12 @@ public class UserRepository {
                 .withString("password", password));
     }
 
+    public String getUsername(String email)
+    {
+        Item item = table.getItem("email", email);
+        return item.getString("user_name");
+    }
+
     public boolean validateLogin(String email, String password)
     {
         Item item = table.getItem("email", email);

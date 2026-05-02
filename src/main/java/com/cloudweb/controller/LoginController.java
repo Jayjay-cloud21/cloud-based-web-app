@@ -1,6 +1,7 @@
 package com.cloudweb.controller;
 
 import com.cloudweb.service.UserService;
+import jakarta.servlet.http.HttpSession;
 import jdk.jfr.Registered;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -24,9 +25,11 @@ public class LoginController {
 
 
     @PostMapping("/login")
-    public String authenticateUser(@RequestParam String email, @RequestParam String password, Model model)
+    public String authenticateUser(@RequestParam String email, @RequestParam String password, Model model, HttpSession session)
     {
         if (userService.validateUser(email, password)) {
+            String username = userService.getUsername(email);
+            session.setAttribute("username",username);
             return "redirect:/";
         }
 

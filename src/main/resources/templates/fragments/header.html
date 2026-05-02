@@ -1,0 +1,9 @@
+
+<!-- Header for main page -->
+<div th:fragment="header">
+    <div class="top-bar">
+        <span>Welcome, <span th:text="${session.username}">User</span></span>
+
+        <a href="/logout">Logout</a>
+    </div>
+</div>
