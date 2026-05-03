@@ -37,17 +37,4 @@ public class LoginController {
         return "login";
     }
 
-
-    @PostMapping("/register")
-    public String registerUser(@RequestParam String email, @RequestParam String username, @RequestParam String password, Model model)
-    {
-        if(!userService.registerUser(email, username, password))
-        {
-            model.addAttribute("error", "The email already exists");
-            return "register";
-        }
-
-        return "redirect:/login";
-    }
-
 }

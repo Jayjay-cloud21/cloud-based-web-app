@@ -3,8 +3,10 @@ package com.cloudweb.controller;
 import java.util.List;
 import java.util.Map;
 
+import com.cloudweb.service.SubscriptionService;
 import jakarta.servlet.http.HttpSession;
 import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 
 import com.cloudweb.service.SongService;
@@ -13,9 +15,12 @@ import com.cloudweb.service.SongService;
 public class HomeController {
 
     private final SongService service;
+    private final SubscriptionService subscriptionService;
 
-    public HomeController(SongService service) {
+    public HomeController(SongService service, SubscriptionService subscriptionService) {
+
         this.service = service;
+        this.subscriptionService = subscriptionService;
     }
 
     @RequestMapping("/")
@@ -35,4 +40,17 @@ public class HomeController {
         session.invalidate();
         return "redirect:/login";
     }
+
+    @GetMapping("/index")
+    public String showMainPage(Model model, HttpSession session) {
+        String email = (String) session.getAttribute("email");
+
+        List<Map<String, Object>> subscriptions =
+                subscriptionService.getUserSubscriptions(email);
+
+        model.addAttribute("subscriptions", subscriptions);
+
+        return "index";
+    }
+
 }

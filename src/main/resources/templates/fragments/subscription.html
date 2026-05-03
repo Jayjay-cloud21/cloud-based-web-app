@@ -1,0 +1,35 @@
+<!--Subscription panel-->
+<div th:fragment="subscription" class="subscription-area">
+  <h2>Your Subscriptions</h2>
+
+  <div th:if="${subscriptions == null or #lists.isEmpty(subscriptions)}">
+    <p>No subscriptions yet</p>
+  </div>
+
+    <div th:if="${subscriptions != null and !#lists.isEmpty(subscriptions)}">
+      <div th:each="song : ${subscriptions}" class="song">
+
+        <h3 th:text="${song.title}">Title</h3>
+
+        <p>
+          <strong>Artist:</strong>
+          <span th:text="${song.artist}"></span>
+        </p>
+
+        <p>
+          <strong>Year:</strong>
+          <span th:text="${song.year}"></span>
+        </p>
+
+        <img th:src="${song.img_url}" alt="cover"/>
+
+        <form action="/unsubscribe" method="post">
+          <input type="hidden" name="song_key"
+                 th:value="${song.song_key}" />
+          <button type="submit">Remove</button>
+        </form>
+
+      </div>
+    </div>
+
+</div>
