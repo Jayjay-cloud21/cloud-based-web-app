@@ -9,24 +9,24 @@
     <div th:if="${subscriptions != null and !#lists.isEmpty(subscriptions)}">
       <div th:each="song : ${subscriptions}" class="song">
 
-        <h3 th:text="${song.title}">Title</h3>
+        <h3 th:text="${song['title']}">Title</h3>
 
         <p>
           <strong>Artist:</strong>
-          <span th:text="${song.artist}"></span>
+          <span th:text="${song['artist']}"></span>
         </p>
 
         <p>
           <strong>Year:</strong>
-          <span th:text="${song.year}"></span>
+          <span th:text="${song['year']}"></span>
         </p>
 
-        <img th:src="${song.img_url}" alt="cover"/>
+        <img th:src="${song['imgUrl']}" alt="cover"/>
 
         <form action="/unsubscribe" method="post">
           <input type="hidden" name="song_key"
-                 th:value="${song.song_key}" />
-          <button type="submit">Remove</button>
+                 th:value="${song['song_key']}" />
+          <button type="submit">Unsubscribe</button>
         </form>
 
       </div>

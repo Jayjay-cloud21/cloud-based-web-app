@@ -42,11 +42,11 @@ body {
 .song button {
     width: auto;
     padding: 8px 12px;
-    background-color: #c62828;
+    background-color: #2e7d32;
 }
 
 .song button:hover {
-    background-color: #9b1c1c;
+    background-color: #256428;
 }
 
 .subscription-area,

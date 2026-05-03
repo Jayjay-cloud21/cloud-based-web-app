@@ -55,6 +55,48 @@
         </form>
 
         <div id="results">
+
+            <h2>Results</h2>
+
+            <p th:if="${queryMessage}" th:text="${queryMessage}" style="color:red;"></p>
+
+            <div th:if="${results != null}">
+
+                <div th:each="song : ${results}" class="song">
+
+                    <h3 th:text="${song.title}">Title</h3>
+
+                    <p>
+                        <strong>Artist:</strong>
+                        <span th:text="${song.artist}"></span>
+                    </p>
+
+                    <p>
+                        <strong>Album:</strong>
+                        <span th:text="${song.album}"></span>
+                    </p>
+
+                    <p>
+                        <strong>Year:</strong>
+                        <span th:text="${song.year}"></span>
+                    </p>
+
+                    <img th:src="${song.img_url}" alt="cover"/>
+
+                    <form action="/subscribe" method="post">
+                        <input type="hidden" name="title" th:value="${song.title}" />
+                        <input type="hidden" name="artist" th:value="${song.artist}" />
+                        <input type="hidden" name="album" th:value="${song.album}" />
+                        <input type="hidden" name="year" th:value="${song.year}" />
+                        <input type="hidden" name="img_url" th:value="${song.img_url}" />
+
+                        <button type="submit">Subscribe</button>
+                    </form>
+
+                </div>
+
+            </div>
+
         </div>
     </div>
 

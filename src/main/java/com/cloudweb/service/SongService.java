@@ -28,4 +28,7 @@ public class SongService {
         return songRepository.findAll();
     }
 
+    public List<Map<String, Object>> querySongs(String title, String artist, String album, Integer year) {
+        return songRepository.querySongs(title, artist, album, year);
+    }
 }

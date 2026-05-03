@@ -37,4 +37,24 @@ public class SubscriptionRepository {
 
         return results;
     }
+
+    public void subscribe(String email, String title, String artist, String album, int year, String imgUrl)
+    {
+        String song_key = title + "#" + year;
+        Item item = new Item()
+                .withPrimaryKey("email", email, "song_key", song_key)
+                .withString("title", title)
+                .withString("artist", artist)
+                .withString("album", album)
+                .withNumber("year", year)
+                .withString("imgUrl", imgUrl);
+
+        table.putItem(item);
+    }
+
+    public void unsubscribe(String email, String song_Key)
+    {
+        table.deleteItem("email", email, "song_key", song_Key);
+    }
+
 }

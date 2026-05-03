@@ -30,6 +30,7 @@ public class LoginController {
         if (userService.validateUser(email, password)) {
             String username = userService.getUsername(email);
             session.setAttribute("username",username);
+            session.setAttribute("email", email);
             return "redirect:/";
         }
 

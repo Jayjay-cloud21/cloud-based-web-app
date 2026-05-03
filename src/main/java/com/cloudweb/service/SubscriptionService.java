@@ -21,8 +21,18 @@ public class SubscriptionService {
         this.subscriptionRepository = subscriptionRepository;
     }
 
-    public List<Map<String, Object>>  getUserSubscriptions(String email) {
+    public List<Map<String, Object>> getUserSubscriptions(String email) {
         return subscriptionRepository.getUserSubscriptions(email);
+    }
+
+    public void subscribe(String email, String title, String artist, String album, int year, String imgUrl)
+    {
+        subscriptionRepository.subscribe(email, title, artist, album, year, imgUrl);
+    }
+
+    public void unsubscribe(String email, String song_Key)
+    {
+        subscriptionRepository.unsubscribe(email, song_Key);
     }
 
 }
