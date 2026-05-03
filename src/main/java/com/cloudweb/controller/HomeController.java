@@ -105,6 +105,16 @@ public class HomeController {
                                 @RequestParam(required = false) Integer year,
                                 RedirectAttributes redirectAttributes) {
 
+        boolean allEmpty = (title == null || title.isBlank()) &&
+                (artist == null || artist.isBlank()) &&
+                (album == null || album.isBlank()) &&
+                (year == null);
+
+        if (allEmpty) {
+            redirectAttributes.addFlashAttribute("queryMessage", "Please enter at least one search field.");
+            return "redirect:/index";
+        }
+
         redirectAttributes.addAttribute("title", title);
         redirectAttributes.addAttribute("artist", artist);
         redirectAttributes.addAttribute("album", album);
