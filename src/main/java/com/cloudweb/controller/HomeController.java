@@ -2,6 +2,7 @@ package com.cloudweb.controller;
 
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 import com.cloudweb.repository.SongRepository;
 import com.cloudweb.service.SubscriptionService;
@@ -46,8 +47,16 @@ public class HomeController {
         }
 
         //  load subscriptions
+        List<Map<String, Object>> userSubscriptions = subscriptionService.getUserSubscriptions(email);
+
         model.addAttribute("subscriptions",
-                subscriptionService.getUserSubscriptions(email));
+                userSubscriptions);
+
+        // build a set of subscribed song for lookup
+        Set<String> subscribedKeys = userSubscriptions.stream()
+                .map(s -> s.get("album") + "#" + s.get("title"))
+                .collect(java.util.stream.Collectors.toSet());
+        model.addAttribute("subscribedKeys", subscribedKeys);
 
         List<Map<String, Object>> results = null;
 

@@ -62,7 +62,9 @@
 
             <div th:if="${results != null}">
 
-                <div th:each="song : ${results}" class="song">
+                <div th:each="song : ${results}"
+                     th:if="${!subscribedKeys.contains(song['album'] + '#' + song['title'])}"
+                     class="song">
 
                     <h3 th:text="${song.title}">Title</h3>
 
