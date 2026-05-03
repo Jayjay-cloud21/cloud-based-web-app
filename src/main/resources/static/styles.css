@@ -26,11 +26,16 @@ body {
 }
 
 .song {
+    flex: 1 1 250px;
+    max-width: 300px;
     border: 1px solid #ddd;
     border-radius: 8px;
     padding: 10px;
     margin-bottom: 15px;
     background-color: #fafafa;
+    box-sizing: border-box;
+    min-width: 0;
+    overflow: hidden;
 }
 
 .song img {
@@ -47,6 +52,13 @@ body {
 
 .song button:hover {
     background-color: #256428;
+}
+
+.song-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 10px;
 }
 
 .subscription-area,

@@ -62,38 +62,41 @@
 
             <div th:if="${results != null}">
 
-                <div th:each="song : ${results}"
-                     th:if="${!subscribedKeys.contains(song['album'] + '#' + song['title'])}"
-                     class="song">
+                <div class="song-grid">
 
-                    <h3 th:text="${song.title}">Title</h3>
+                    <div th:each="song : ${results}"
+                         th:if="${!subscribedKeys.contains(song['album'] + '#' + song['title'])}"
+                         class="song">
 
-                    <p>
-                        <strong>Artist:</strong>
-                        <span th:text="${song.artist}"></span>
-                    </p>
+                        <h3 th:text="${song.title}">Title</h3>
 
-                    <p>
-                        <strong>Album:</strong>
-                        <span th:text="${song.album}"></span>
-                    </p>
+                        <p>
+                            <strong>Artist:</strong>
+                            <span th:text="${song.artist}"></span>
+                        </p>
 
-                    <p>
-                        <strong>Year:</strong>
-                        <span th:text="${song.year}"></span>
-                    </p>
+                        <p>
+                            <strong>Album:</strong>
+                            <span th:text="${song.album}"></span>
+                        </p>
 
-                    <img th:src="${song.img_url}" alt="cover"/>
+                        <p>
+                            <strong>Year:</strong>
+                            <span th:text="${song.year}"></span>
+                        </p>
 
-                    <form action="/subscribe" method="post">
-                        <input type="hidden" name="title" th:value="${song.title}" />
-                        <input type="hidden" name="artist" th:value="${song.artist}" />
-                        <input type="hidden" name="album" th:value="${song.album}" />
-                        <input type="hidden" name="year" th:value="${song.year}" />
-                        <input type="hidden" name="img_url" th:value="${song.img_url}" />
+                        <img th:src="${song.img_url}" alt="cover"/>
 
-                        <button type="submit">Subscribe</button>
-                    </form>
+                        <form action="/subscribe" method="post">
+                            <input type="hidden" name="title" th:value="${song.title}" />
+                            <input type="hidden" name="artist" th:value="${song.artist}" />
+                            <input type="hidden" name="album" th:value="${song.album}" />
+                            <input type="hidden" name="year" th:value="${song.year}" />
+                            <input type="hidden" name="img_url" th:value="${song.img_url}" />
+
+                            <button type="submit">Subscribe</button>
+                        </form>
+                    </div>
 
                 </div>
 
